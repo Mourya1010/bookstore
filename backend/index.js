@@ -13,7 +13,7 @@ app.use(express.json());
 //     credentials: true
 // }))
 app.use(cors({
-    origin: ['http://localhost:5173','https://bookstore-nine-lake.vercel.app/'],
+    origin: ['http://localhost:5173','https://frontend-for-bookstore-t1po.vercel.app'],
     credentials: true
 }));
 
