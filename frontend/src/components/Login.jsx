@@ -19,7 +19,7 @@ const Login = () => {
         try {
             await loginUser(data.email, data.password);
             alert("Login successful!");
-            navigate("/")
+            navigate("/") 
         } catch (error) {
             setMessage("Please provide a valid email and password")
             console.error(error)

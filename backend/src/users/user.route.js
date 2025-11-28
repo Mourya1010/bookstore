@@ -110,8 +110,32 @@ router.get("/ping", (req, res) => {
   res.send("User route working ✅");
 });
 
+router.post("/create-admin", async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+        const adminExists = await User.findOne({ username });
+        if (adminExists) {
+            return res.status(400).json({ message: "Admin already exists!" });
+        }
+
+        const admin = new User({
+            username,
+            password,
+            role: "admin"
+        });
+
+        await admin.save(); // 🔥 This will hash password automatically
+
+        res.status(201).json({ message: "Admin created successfully!" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Failed to create admin" });
+    }
+});
+
 router.post("/admin", async (req, res) => {
-    console.log("ADMIN LOGIN HIT ✅");
+    //console.log("ADMIN LOGIN HIT ✅");
     const { username, password } = req.body;
 
     try {
